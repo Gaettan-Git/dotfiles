@@ -12,3 +12,4 @@ This dotfiles includes :
 
 - `plymouth`, a custom theme for the plymouth boot animation screen
 - `fastfetch`, a custom appearence for the command fastfetch
+- `Commands`, a folder containing source code for some custom terminal commands
