@@ -14,3 +14,6 @@ From here you have the choice
 
 ### Note
 By [filename] i speak of the command name. For exemple with 67.c : [filename] -> 67
+
+### Also Note
+<small>Really i'm using this repo to learn how to do Makefile in the future, nothing really useful</small>
