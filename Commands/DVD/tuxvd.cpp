@@ -76,11 +76,11 @@ int main(int argc, char *argv[])
     int directionx_tux=1,directiony_tux=1;
     int directionx_Rob=-1,directiony_Rob=1;
     //For a DVD display effect, diagonal <=> y and x evolving at the same pace
-    tuxrect.x=500; //Change those line to change start position
+    tuxrect.x=50; //Change those line to change start position
     tuxrect.y=500;
     tuxrect.w=tuxrect.h=IMG_LENGTH;
-    Robrect.x=750; //Change those line to change start position
-    Robrect.y=750;
+    Robrect.x=1200; //Change those line to change start position
+    Robrect.y=70;
     Robrect.w=Robrect.h=IMG_LENGTH;
     //Preparing the framerate
     int last_ticks = SDL_GetTicks();
