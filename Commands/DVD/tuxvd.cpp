@@ -1,15 +1,15 @@
-//clang  main.cpp -o test -ggdb3 -O0 -Wall -lSDL2_image -lstdc++ -lm $(sdl2-config --libs --cflags)
 #include <iostream>
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_timer.h>
-#define IMG_SPEED 300
-#define WANTED_FPS 60
-#define WDS_height 1000
+#define IMG_SPEED 300  //Max speed of the image, in px/sec
+#define WANTED_FPS 60  //Max framerate, no use to put it > IMG_SPEED
+#define WDS_height 1000 //Change the windows resolution if your computer has a smaller screen
 #define WDS_width 1920
-#define IMG_LENGTH 200
+#define IMG_LENGTH 200 //Size of the square that the image take, in pixels
 
 using namespace std;
+//Creating variables for the SDL programm
 SDL_Rect tuxrect;
 SDL_Rect Robrect;
 SDL_Window *win=NULL;
@@ -57,7 +57,7 @@ int main(int argc, char *argv[])
         printf("Error charging image : %s",SDL_GetError());
         return 5;
     }
-    //Passing it into a texture (array of pixels) because we don't have a software processing yet.
+    //Passing it into a texture (array of pixels) because we don't have a software processing.
     tux_tex = SDL_CreateTextureFromSurface(renderer, tux);
     if (tux_tex == NULL) {
         printf("Error creating texture : %s",SDL_GetError());
@@ -71,14 +71,15 @@ int main(int argc, char *argv[])
 
     SDL_FreeSurface(tux);
     SDL_FreeSurface(Rob);
-
+    //Texture are now loaded !
     //preparing the display zone, for both images
     int directionx_tux=1,directiony_tux=1;
     int directionx_Rob=-1,directiony_Rob=1;
-    tuxrect.x=500;
+    //For a DVD display effect, diagonal <=> y and x evolving at the same pace
+    tuxrect.x=500; //Change those line to change start position
     tuxrect.y=500;
     tuxrect.w=tuxrect.h=IMG_LENGTH;
-    Robrect.x=750;
+    Robrect.x=750; //Change those line to change start position
     Robrect.y=750;
     Robrect.w=Robrect.h=IMG_LENGTH;
     //Preparing the framerate
@@ -96,7 +97,7 @@ int main(int argc, char *argv[])
                 break;
             }
         }
-        SDL_RenderClear(renderer);
+        SDL_RenderClear(renderer);  //Cleanup for display
 
         //Posing images at current position, with calculated direction
         tuxrect.x += directionx_tux*(IMG_SPEED/WANTED_FPS);
@@ -130,7 +131,7 @@ int main(int argc, char *argv[])
 
         SDL_RenderPresent(renderer);
     }
-
+    //Quitting the windows, cleaning resources of SDL
     SDL_DestroyTexture(tux_tex);
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(win);
