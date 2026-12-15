@@ -17,3 +17,10 @@ By [filename] i speak of the command name. For exemple with 67.c : [filename] ->
 
 ### Also Note
 <sub>Really i'm using this repo to learn how to do Makefile in the future, nothing really useful </sub>
+
+### Also Also Note
+For the DVD Command, please use this one, with all the flag :
+
+```bash
+clang  main.cpp -o tuxvd -ggdb3 -O0 -Wall -lSDL2_image -lstdc++ -lm $(sdl2-config --libs --cflags)
+```
